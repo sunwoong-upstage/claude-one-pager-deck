@@ -1,0 +1,26 @@
+{
+  "skill_name": "one-pager-deck",
+  "evals": [
+    {
+      "id": 0,
+      "name": "tech-docparse-midnight",
+      "prompt": "Make a one-pager project introduction poster for the project in /Users/sunwoong/dev/work/document-parse-platform. Read its README, pyproject.toml, and fixtures/sample_proposal.md to fill in the content. Demo link: https://docparse-demo.vercel.app  Slides link: https://docs.google.com/presentation/d/1docparse2026. Use the 'midnight' template. Save the project to /tmp/opd-eval/eval-0/one-pager. Since this is non-interactive, make reasonable choices for any field you'd normally ask me about, and write the poster in the project's language.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "korean-product-solarteacher-aurora",
+      "prompt": "프로젝트 원페이저 포스터를 만들어줘. 프로젝트 폴더는 /Users/sunwoong/dev/work/sookmyung-agent 이고, 기획서 PDF와 proposal 폴더, feedback_agent_prd.md 를 읽고 내용을 채워줘. 데모 링크: https://solar-teacher.streamlit.app  발표자료 링크: https://slides.com/solar-teacher/deck. 'aurora' 템플릿을 사용해줘. 결과물은 /tmp/opd-eval/eval-1/one-pager 에 저장해줘. 비대화형이니 평소 물어볼 항목은 합리적으로 알아서 채워줘.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "academic-snu-paper",
+      "prompt": "Create a single-page project introduction poster (one-pager) for the project described in /Users/sunwoong/dev/work/snu-project/PROPOSAL_PBL_KOREAN.md. Demo link: https://github.com/sunwoong/snu-pbl  Slides link: https://docs.google.com/presentation/d/1snupbl2026. Use the 'paper' template. Save to /tmp/opd-eval/eval-2/one-pager. Non-interactive: make reasonable choices for anything you'd normally ask, and match the document's language.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

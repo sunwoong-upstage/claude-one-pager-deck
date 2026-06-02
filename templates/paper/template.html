@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE: paper — minimal editorial poster, lots of whitespace, serif headings.
+  Canvas: 1000 x 1500. Render with: node scripts/render.js poster.html (height auto-detected).
+  Replace each EDIT region (search for the EDIT: markers) and the two QR images. Restructure freely.
+  This layout is intentionally INFORMATIVE: a first-time viewer should grasp what it does,
+  HOW it works (the flow strip), who it's for, and the impact — not just a name + blurb.
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1000px 1500px; margin: 0; }
+  :root {
+    --bg:#fbfaf7; --ink:#1d1c1a; --muted:#6f6b63; --accent:#c0392b;
+    --line:#e4e0d7; --panel:#f4f2ec; --serif:'Noto Serif KR',serif; --sans:'Noto Sans KR',sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#ece9e1; }
+  body { display:flex; justify-content:center; }
+  .poster { width:1000px; height:1500px; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); overflow:hidden; padding:52px 64px 0; display:flex; flex-direction:column; gap:0; }
+
+  /* ── header ── */
+  .rule { height:3px; background:var(--ink); }
+  .topbar { display:flex; justify-content:space-between; align-items:baseline;
+    font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:10px 0; }
+  .topbar .accent { color:var(--accent); font-weight:700; }
+  h1 { font-family:var(--serif); font-size:76px; font-weight:900; line-height:1.04;
+    margin:24px 0 14px; letter-spacing:-.01em; }
+  .tagline { font-family:var(--serif); font-size:26px; font-weight:500; font-style:italic;
+    color:#3a3833; line-height:1.45; max-width:800px; }
+
+  /* ── QR links row ── */
+  .links { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:24px 0 20px; }
+  .qr-card { display:flex; gap:18px; align-items:center; border:1px solid var(--line);
+    padding:14px 18px; background:var(--panel); }
+  .qr-card img { width:96px; height:96px; flex:none; border:1px solid var(--line); background:#fff; padding:4px; }
+  .qr-card > div { min-width:0; }
+  .qr-label { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .qr-title { font-family:var(--serif); font-size:21px; font-weight:700; margin:3px 0 5px; }
+  .qr-url { font-size:13px; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .qr-ph { width:96px; height:96px; flex:none; border:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; color:var(--muted);
+    font-size:11px; text-align:center; line-height:1.4; letter-spacing:.06em; }
+
+  /* ── section primitive ── */
+  section.block { border:1px solid var(--line); padding:16px 20px; background:var(--panel); }
+  .h2 { font-family:var(--serif); font-size:20px; font-weight:700; margin-bottom:10px;
+    display:flex; align-items:center; gap:8px; }
+  .h2 .tag { font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; font-family:var(--sans); }
+  .content { font-size:16px; line-height:1.65; color:#33312d; }
+  ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+  li { position:relative; padding-left:22px; }
+  li::before { content:'—'; position:absolute; left:0; color:var(--accent); }
+
+  /* ── FLOW strip ── */
+  .flow { border-top:2px solid var(--ink); border-bottom:1px solid var(--line);
+    padding:16px 0 18px; margin:4px 0; }
+  .flow-label { font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; margin-bottom:10px; }
+  .flow-title { font-family:var(--serif); font-size:20px; font-weight:700; margin-bottom:12px; }
+  .flow-steps { display:flex; align-items:stretch; gap:10px; }
+  .step { flex:1; border:1px solid var(--line); padding:14px 16px; background:var(--bg); }
+  .step .n { font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; margin-bottom:5px; }
+  .step .st { font-family:var(--serif); font-size:17px; font-weight:700; margin-bottom:5px; }
+  .step .sd { font-size:13px; color:var(--muted); line-height:1.45; }
+  .arrow { display:flex; align-items:center; color:var(--accent); font-size:22px;
+    font-weight:700; flex:none; padding:0 2px; }
+
+  /* ── two-column row ── */
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0; }
+
+  /* ── metrics ── */
+  .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0; }
+  .metrics-label { font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); font-weight:700; margin-bottom:8px; }
+  .stat { border:1px solid var(--line); padding:14px 16px; background:var(--panel); }
+  .stat .num { font-family:var(--serif); font-size:30px; font-weight:900; line-height:1;
+    color:var(--accent); }
+  .stat .lab { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.4; }
+
+  /* ── chips ── */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { font-size:14px; padding:6px 13px; border:1px solid var(--ink);
+    border-radius:2px; background:transparent; color:var(--ink); }
+  .chip.user { border-color:var(--accent); color:var(--accent); }
+
+  /* ── footer ── */
+  footer { margin-top:auto; padding:18px 0 22px; border-top:3px solid var(--ink);
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:14px; color:var(--muted); }
+  footer strong { color:var(--ink); font-family:var(--serif); }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="rule"></div>
+  <!-- EDIT:team -->
+  <div class="topbar"><span class="accent">TEAM NIMBUS</span><span>2026 SW MAESTRO · DEMODAY</span></div>
+  <!-- /EDIT -->
+  <div class="rule"></div>
+
+  <!-- EDIT:name --><h1>Nimbus</h1><!-- /EDIT -->
+  <!-- EDIT:oneliner --><p class="tagline">회의록을 자동으로 정리하고 할 일까지 뽑아주는 AI 노트 어시스턴트 — 회의가 끝나면 요약·결정·할 일이 정리되어 있습니다.</p><!-- /EDIT -->
+
+  <div class="links">
+    <!-- EDIT:demo -->
+    <a class="qr-card" href="https://demo.example.com" style="text-decoration:none;color:inherit">
+      <img src="images/qr-demo.png" alt="Demo QR">
+      <div><div class="qr-label">Live Demo</div><div class="qr-title">데모 바로가기</div><div class="qr-url">demo.example.com</div></div>
+    </a>
+    <!-- /EDIT -->
+    <!-- EDIT:slides -->
+    <a class="qr-card" href="https://slides.example.com" style="text-decoration:none;color:inherit">
+      <img src="images/qr-slides.png" alt="Slides QR">
+      <div><div class="qr-label">Slides</div><div class="qr-title">발표자료 보기</div><div class="qr-url">slides.example.com</div></div>
+    </a>
+    <!-- /EDIT -->
+  </div>
+
+  <!-- HOW IT WORKS: the single most important block for first-time understanding -->
+  <div class="flow">
+    <div class="flow-label">FLOW</div>
+    <div class="flow-title">어떻게 동작하나요</div>
+    <!-- EDIT:flow -->
+    <div class="flow-steps">
+      <div class="step"><div class="n">01</div><div class="st">녹음·업로드</div><div class="sd">회의 음성을 실시간으로 받거나 파일을 올린다</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">02</div><div class="st">AI 분석</div><div class="sd">화자 분리·전사 후 LLM이 요약·결정·액션을 구조화</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">03</div><div class="st">정리·동기화</div><div class="sd">할 일은 담당자·기한과 함께 Notion·Jira로 전송</div></div>
+    </div>
+    <!-- /EDIT -->
+  </div>
+
+  <div class="row2">
+    <section class="block">
+      <div class="h2"><span class="tag">01</span>문제 정의</div>
+      <!-- EDIT:problem -->
+      <div class="content"><ul>
+        <li>회의가 끝나면 결정·할 일이 흩어진다</li>
+        <li>수기 정리에 매주 평균 3시간 낭비</li>
+        <li>놓친 액션이 프로젝트 지연으로 이어진다</li>
+      </ul></div>
+      <!-- /EDIT -->
+    </section>
+    <section class="block">
+      <div class="h2"><span class="tag">02</span>해결 방식</div>
+      <!-- EDIT:solution -->
+      <div class="content"><ul>
+        <li>음성을 화자별로 분리·전사</li>
+        <li>LLM이 요약·결정사항·액션을 구조화</li>
+        <li>할 일을 담당자·기한과 함께 자동 동기화</li>
+      </ul></div>
+      <!-- /EDIT -->
+    </section>
+  </div>
+
+  <!-- 핵심 효과: quantify the impact wherever the source gives you numbers -->
+  <!-- EDIT:metrics -->
+  <div class="metrics">
+    <div class="stat"><div class="num">3시간→5분</div><div class="lab">회의 정리 시간 단축</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lab">액션 아이템 누락 방지</div></div>
+    <div class="stat"><div class="num">3종</div><div class="lab">Notion·Jira·Slack 연동</div></div>
+  </div>
+  <!-- /EDIT -->
+
+  <section class="block" style="margin-bottom:12px">
+    <div class="h2"><span class="tag">03</span>핵심 기능</div>
+    <!-- EDIT:features -->
+    <div class="content"><ul>
+      <li>회의 중 실시간 자막 + 종료 즉시 요약본 자동 생성</li>
+      <li>액션 아이템의 담당자·기한 자동 추출 및 알림</li>
+      <li>지난 회의를 검색할 수 있는 팀 지식 베이스</li>
+    </ul></div>
+    <!-- /EDIT -->
+  </section>
+
+  <div class="row2">
+    <section class="block">
+      <div class="h2"><span class="tag">WHO</span>이런 분께</div>
+      <!-- EDIT:audience -->
+      <div class="chips" style="margin-top:2px">
+        <span class="chip user">회의 많은 팀</span><span class="chip user">PM·기획자</span>
+        <span class="chip user">스타트업</span><span class="chip user">원격 근무팀</span>
+      </div>
+      <!-- /EDIT -->
+    </section>
+    <section class="block">
+      <div class="h2"><span class="tag">EDGE</span>차별점</div>
+      <!-- EDIT:diff -->
+      <div class="content"><ul>
+        <li>요약을 넘어 '실행 가능한 할 일'까지 추출</li>
+        <li>한국어 회의에 최적화된 화자 분리</li>
+      </ul></div>
+      <!-- /EDIT -->
+    </section>
+  </div>
+
+  <section class="block" style="margin-top:12px">
+    <div class="h2"><span class="tag">04</span>주요 기술</div>
+    <!-- EDIT:tech -->
+    <div class="chips">
+      <span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Whisper</span>
+      <span class="chip">GPT-4o</span><span class="chip">PostgreSQL</span><span class="chip">Pinecone</span><span class="chip">AWS</span>
+    </div>
+    <!-- /EDIT -->
+  </section>
+
+  <!-- EDIT:footer -->
+  <footer>
+    <span>김민준 · 이서연 · 박지호 · 최유진</span>
+    <span><strong>Nimbus</strong> · 2026 데모데이</span>
+  </footer>
+  <!-- /EDIT -->
+</div>
+</body>
+</html>
